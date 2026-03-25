@@ -1,0 +1,135 @@
+﻿<Page x:Class="Boleteria.Presentation.Views.Boleto.BoletaPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F5F6FA">
+
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- INFO SORTEO -->
+        <Border Background="White" CornerRadius="15" Padding="20"
+                BorderBrush="#DDD" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Nombre Sorteo" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Sorteo.Nombre}" FontSize="16"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Fecha" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Sorteo.FechaEvento, StringFormat=dd/MM/yyyy}" FontSize="16"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Valor" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Sorteo.Valor, StringFormat=C0}" FontSize="16"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- BOTONES -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,15,0,10">
+            <Button Content="Regresar" Width="120" Height="35"
+                    Background="#FFC107" Foreground="Black"
+                    Command="{Binding RegresarCommand}"/>
+            <Button Content="Generar Boletería" Width="180" Height="35"
+                    Margin="10,0,0,0" Background="#2E7D32" Foreground="White"
+                    FontWeight="Bold" Command="{Binding GenerarBoletasCommand}"/>
+            <Button Content="Generar PDF" Width="150" Height="35"
+                    Margin="10,0,0,0" Background="#D32F2F" Foreground="White"
+                    FontWeight="Bold" Command="{Binding GenerarPdfCommand}"/>
+        </StackPanel>
+
+        <!-- FILTRO POR ESTADO -->
+        <Border Grid.Row="2" Background="White" CornerRadius="10"
+                Padding="12,8" BorderBrush="#DDD" BorderThickness="1"
+                Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Filtrar por estado:"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center"
+                           Margin="0,0,10,0"/>
+                <ComboBox Width="160" Height="30"
+                          ItemsSource="{Binding EstadosFiltro}"
+                          SelectedItem="{Binding FiltroEstadoSeleccionado, Mode=TwoWay}"
+                          VerticalContentAlignment="Center"/>
+                <TextBlock Text="{Binding ContadorTexto}"
+                           Margin="16,0,0,0"
+                           Foreground="#666"
+                           VerticalAlignment="Center"
+                           FontSize="12"/>
+            </StackPanel>
+        </Border>
+
+        <!-- TABLA BOLETAS -->
+        <Border Grid.Row="3" Background="White" CornerRadius="15"
+                Padding="10" BorderBrush="#DDD" BorderThickness="1">
+            <DataGrid ItemsSource="{Binding ListaBoletasFiltradas}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      ColumnWidth="*"
+                      RowHeaderWidth="0"
+                      SelectionMode="Single"
+                      SelectedItem="{Binding BoletaSeleccionada, Mode=TwoWay}">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Números"
+                                        Binding="{Binding NumerosTexto}"/>
+                    <DataGridTextColumn Header="Estado"
+                                        Binding="{Binding Estado}"/>
+                    <DataGridTextColumn Header="Comprador"
+                                        Binding="{Binding Nombre}"/>
+                    <DataGridTextColumn Header="Identificación"
+                                        Binding="{Binding Identificacion}"/>
+                    <DataGridTextColumn Header="Fecha Generación"
+                                        Binding="{Binding FechaCreacion, StringFormat=dd/MM/yyyy HH:mm}"/>
+
+                    <!-- ACCIONES -->
+                    <DataGridTemplateColumn Header="Acciones" Width="180">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center">
+
+                                    <Button Content="Detalle"
+                                            Width="72" Height="26"
+                                            Margin="0,0,6,0"
+                                            Background="#1565C0"
+                                            Foreground="White"
+                                            FontSize="11"
+                                            FontWeight="SemiBold"
+                                            Command="{Binding DataContext.VerDetalleCommand,
+                                                      RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}"/>
+
+                                    <Button Content="Premio"
+                                            Width="72" Height="26"
+                                            Background="#6A1B9A"
+                                            Foreground="White"
+                                            FontSize="11"
+                                            FontWeight="SemiBold"
+                                            Command="{Binding DataContext.AsignarPremioCommand,
+                                                      RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

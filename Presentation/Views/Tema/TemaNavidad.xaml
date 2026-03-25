@@ -1,0 +1,56 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ========================= -->
+    <!-- IDENTIDAD -->
+    <!-- ========================= -->
+    <sys:String x:Key="Tema.Id">navidad</sys:String>
+    <sys:String x:Key="Tema.Nombre">Navidad</sys:String>
+
+    <!-- ========================= -->
+    <!-- COLORES -->
+    <!-- ========================= -->
+    <!-- Rojo navideño -->
+    <SolidColorBrush x:Key="Tema.Fondo" Color="#7F1D1D"/>
+    <!-- Blanco cálido -->
+    <SolidColorBrush x:Key="Tema.Texto" Color="#FEFCE8"/>
+    <!-- Dorado -->
+    <SolidColorBrush x:Key="Tema.Titulo" Color="#FACC15"/>
+    <!-- Verde pino -->
+    <SolidColorBrush x:Key="Tema.Borde" Color="#166534"/>
+
+    <!-- ========================= -->
+    <!-- IMAGEN DE FONDO -->
+    <!-- ========================= -->
+    <ImageBrush x:Key="Tema.Imagen"
+                ImageSource="/Assets/Temas/navidad-bg.png"
+                Stretch="UniformToFill"
+                Opacity="0.18"/>
+
+    <!-- ========================= -->
+    <!-- TEXTO FRONTAL -->
+    <!-- ========================= -->
+    <sys:String x:Key="Tema.TituloFrontal">🎄 Gran Sorteo Navideño 🎄</sys:String>
+
+    <sys:String x:Key="Tema.SubtituloFrontal">
+        Celebremos juntos esta Navidad
+    </sys:String>
+
+    <sys:String x:Key="Tema.TextoFrontal">
+        Gracias por ser parte de nuestro sorteo especial.
+        Conserva esta boleta y participa por increíbles premios.
+    </sys:String>
+
+    <!-- ========================= -->
+    <!-- TEXTO POSTERIOR -->
+    <!-- ========================= -->
+    <sys:String x:Key="Tema.TituloPosterior">🎁 Términos y Condiciones</sys:String>
+
+    <sys:String x:Key="Tema.TextoPosterior">
+        Boleta válida únicamente para el sorteo navideño.
+        No se aceptan boletas alteradas o en mal estado.
+    </sys:String>
+
+</ResourceDictionary>

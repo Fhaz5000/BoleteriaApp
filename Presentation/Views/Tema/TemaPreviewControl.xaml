@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="Boleteria.Presentation.Views.Tema.TemaPreviewControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             >
+
+    <Border Width="260"
+            Height="160"
+            Padding="15"
+            CornerRadius="12"
+            Background="{Binding TemaActual.ColorFondo}"
+            BorderBrush="{Binding TemaActual.ColorBorde}"
+            BorderThickness="1">
+
+        <StackPanel>
+            <TextBlock Text="{Binding TemaActual.TituloFrontal}"
+                       FontWeight="Bold"
+                       FontSize="16"
+                       Foreground="{Binding TemaActual.ColorTitulo}"/>
+
+            <TextBlock Text="{Binding TemaActual.SubtituloFrontal}"
+                       Margin="0,4,0,4"
+                       Foreground="{Binding TemaActual.ColorTexto}"/>
+
+            <TextBlock Text="{Binding TemaActual.TextoFrontal}"
+                       TextWrapping="Wrap"
+                       Foreground="{Binding TemaActual.ColorTexto}"/>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,45 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ========================= -->
+    <!-- IDENTIDAD DEL TEMA -->
+    <!-- ========================= -->
+    <sys:String x:Key="Tema.Id">classic</sys:String>
+    <sys:String x:Key="Tema.Nombre">Clásico</sys:String>
+
+    <!-- ========================= -->
+    <!-- COLORES -->
+    <!-- ========================= -->
+    <SolidColorBrush x:Key="Tema.Fondo" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Tema.Texto" Color="#111827"/>
+    <SolidColorBrush x:Key="Tema.Titulo" Color="#1F2937"/>
+    <SolidColorBrush x:Key="Tema.Borde" Color="#D1D5DB"/>
+
+    <!-- ========================= -->
+    <!-- IMAGEN DE FONDO -->
+    <!-- ========================= -->
+    <ImageBrush x:Key="Tema.Imagen"
+                ImageSource="/Assets/Temas/classic-bg.png"
+                Stretch="UniformToFill"
+                Opacity="0.15"/>
+
+    <!-- ========================= -->
+    <!-- TEXTO FRONTAL -->
+    <!-- ========================= -->
+    <sys:String x:Key="Tema.TituloFrontal">Gran Sorteo</sys:String>
+    <sys:String x:Key="Tema.SubtituloFrontal">Boleta oficial</sys:String>
+    <sys:String x:Key="Tema.TextoFrontal">
+        Conserva esta boleta para el sorteo.
+    </sys:String>
+
+    <!-- ========================= -->
+    <!-- TEXTO POSTERIOR -->
+    <!-- ========================= -->
+    <sys:String x:Key="Tema.TituloPosterior">Condiciones</sys:String>
+    <sys:String x:Key="Tema.TextoPosterior">
+        Esta boleta es válida únicamente el día del evento.
+    </sys:String>
+
+</ResourceDictionary>
